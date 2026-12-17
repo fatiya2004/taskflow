@@ -1,0 +1,11 @@
+<h1>TaskFlow</h1>
+
+@if (tasks.length === 0) {
+  <p class="empty">No tasks yet</p>
+} @else {
+  <ul>
+    @for (task of tasks; track task.id) {
+      <li>{{ task.title }} ({{ task.priority }})</li>
+    }
+  </ul>
+}
