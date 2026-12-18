@@ -1,0 +1,4 @@
+<div class="card" [class.done]="task().completed">
+  {{ task().title | uppercase }} ({{ task().priority }}) - {{ task().dueDate | date: 'dd/MM/yyyy' }}
+  <button (click)="onToggle()">{{ task().completed ? 'Undo' : 'Done' }}</button>
+</div>

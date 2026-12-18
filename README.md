@@ -1,59 +1,25 @@
-# Taskflow
+# TaskFlow
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A small task manager built with Angular for the Angular course (G2IG5).
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Task list with an empty state message (`@if` / `@for`)
+- Add a task and clear all tasks, with a live counter (signals + `computed`)
+- Mark a task as done or undo it (`TaskCard` component with `input()` / `output()`)
+- Button to rename the page title
+- Pipes: `uppercase` for titles and `date` for due dates
+- `TaskService` shared by the components
+- Routing with two pages: `/home` and `/tasks`
 
-```bash
-ng serve
-```
+## Run the project
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Install the dependencies with `npm install`, then start the dev server with `ng serve` and open `http://localhost:4200`.
 
-## Code scaffolding
+## Project structure
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/task.model.ts`: the `Task` interface
+- `src/app/task.ts`: `TaskService`
+- `src/app/task-list/`: page that lists the tasks
+- `src/app/task-card/`: one task card
+- `src/app/home/`: home page
