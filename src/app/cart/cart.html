@@ -1,0 +1,12 @@
+﻿<h2>Cart</h2>
+@if (items().length === 0) {
+  <p>Your cart is empty</p>
+} @else {
+  @for (p of items(); track $index) {
+    <div>
+      {{ p.name }} - {{ p.price }} MAD
+      <button (click)="remove($index)">Remove</button>
+    </div>
+  }
+  <p><strong>Total: {{ total() }} MAD</strong></p>
+}
