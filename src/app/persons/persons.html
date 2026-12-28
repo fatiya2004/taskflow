@@ -1,0 +1,11 @@
+﻿<h2>Persons</h2>
+
+@for (p of persons(); track p.email) {
+  <!-- [person]="p" = property binding (data goes down to the child) -->
+  <app-person [person]="p">
+    <!-- Content projection: each tag below goes into the matching <ng-content select="..."> -->
+    <p name>Name: {{ p.name }}</p>
+    <p email>Email: {{ p.email }}</p>
+    <p age>Age: {{ p.age }}</p>
+  </app-person>
+}

@@ -1,14 +1,25 @@
-<h1>{{ title() }}</h1>
+﻿<h1>{{ title() }}</h1>
 <button (click)="rename()">Rename title</button>
 <br /><br />
 <button (click)="add()">Add task</button>
 <button (click)="clear()">Clear all</button>
 <p>{{ count() }} task(s)</p>
 
+<input [(ngModel)]="query" placeholder="Search a task" />
+<p>Search: {{ query() }}</p>
+
+<button (click)="showModal.set(true)">Help</button>
+@if (showModal()) {
+  <app-modal (closed)="showModal.set(false)">
+    <h3 modal-title>How it works</h3>
+    <p>Type in the search box to filter the tasks. Click Done to finish a task.</p>
+  </app-modal>
+}
+
 @if (tasks().length === 0) {
   <p class="empty">No tasks yet</p>
 } @else {
-  @for (task of tasks(); track task.id) {
+  @for (task of filtered(); track task.id) {
     <app-task-card [task]="task" (toggled)="onToggled($event)" />
   }
 }

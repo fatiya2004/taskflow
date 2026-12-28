@@ -1,0 +1,10 @@
+﻿<!-- Static part of the template: always the same, written in the child -->
+<h3>Welcome {{ person().name }}</h3>
+
+<!-- "Holes" in the template: the PARENT decides what is displayed here -->
+<ng-content select="[name]"></ng-content>
+<ng-content select="[email]"></ng-content>
+<ng-content select="[age]"></ng-content>
+
+<!-- Everything else the parent sends goes here -->
+<ng-content></ng-content>

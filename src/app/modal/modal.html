@@ -1,0 +1,7 @@
+﻿<div class="box">
+  <!-- Named slot: the parent sends the title with the attribute modal-title -->
+  <ng-content select="[modal-title]" />
+  <!-- Default slot: all the rest of the content -->
+  <ng-content />
+  <button (click)="closed.emit()">Close</button>
+</div>
